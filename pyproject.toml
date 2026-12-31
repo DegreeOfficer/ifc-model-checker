@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ifc-model-checker"
+version = "0.1.0"
+description = "Local batch preflight for IFC product libraries"
+requires-python = ">=3.10"
+dependencies = ["ifcopenshell>=0.8.4,<0.9"]
+license = {file = "LICENSE"}
+readme = "README.md"
+
+[project.optional-dependencies]
+schema = ["pytest>=7,<10"]
+
+[project.scripts]
+ifc-preflight = "ifc_preflight:main"
+
+[tool.setuptools]
+py-modules = ["ifc_preflight"]
